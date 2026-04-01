@@ -651,7 +651,17 @@ export default function Projects() {
             ...workspaceDepartments.map(dept => ({
               id: dept.id,
               name: dept.name,
-              emoji: dept.icon
+              icon: (
+                <div className="flex items-center gap-2">
+                  <DepartmentAvatar 
+                    iconName={dept?.icon} 
+                    color={dept?.color} 
+                    size="sm" 
+                    className="mr-2" 
+                  />
+                  <span>{dept.name}</span>
+                </div>
+              )
             }))
           ]}
           className="w-full sm:w-48"

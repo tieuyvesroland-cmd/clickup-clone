@@ -658,7 +658,6 @@ export default function Projects() {
                     color={dept?.color} 
                     size="sm" 
                   />
-                  <span className="ml-2">{dept.name}</span>
                 </div>
               )
             }))

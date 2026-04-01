@@ -19,6 +19,7 @@ import TaskModal from '@/components/TaskModal';
 import TaskDetailModal from '@/components/TaskDetailModal';
 import { IconButton } from '@/components/ui/icon-button';
 import { RemoveMemberButton } from '@/components/RemoveMemberButton';
+import { DepartmentAvatar } from '@/components/DepartmentAvatar';
 import type { TaskStatus, TaskPriority } from '@/data/mockData';
 import { toast } from 'sonner';
 
@@ -292,7 +293,16 @@ export default function Projects() {
             <div className="flex-1 min-w-0">
               <h3 className="font-heading font-semibold text-foreground truncate">{project.name}</h3>
               <div className="flex items-center gap-1 text-sm text-muted-foreground">
-                <span>{departments.find(d => d.id === project.departmentId)?.icon || '📁'}</span>
+                {departments.find(d => d.id === project.departmentId) ? (
+                  <DepartmentAvatar 
+                    iconName={departments.find(d => d.id === project.departmentId)?.icon} 
+                    color={departments.find(d => d.id === project.departmentId)?.color} 
+                    size="sm" 
+                    className="mr-2" 
+                  />
+                ) : (
+                  <span className="text-base mr-2">📁</span>
+                )}
                 {departments.find(d => d.id === project.departmentId)?.name || <span className="italic">Aucun département</span>}
               </div>
               <p className="text-xs text-muted-foreground truncate">{project.description}</p>

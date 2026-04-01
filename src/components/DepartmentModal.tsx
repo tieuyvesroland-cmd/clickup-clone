@@ -156,16 +156,23 @@ export default function DepartmentModal({ open, onOpenChange }: DepartmentModalP
                       )}
                     >
                       <div className="text-2xl mb-1">
-                        {React.createElement(
-                          require('lucide-react')[iconName as keyof typeof import('lucide-react')],
-                          { 
-                            size: 24,
-                            className: cn(
-                              "transition-colors",
-                              isSelected ? "text-purple-600" : "text-gray-600"
-                            )
-                          }
-                        )}
+                        {iconName === 'Building2' && <Building2 size={24} className={cn("transition-colors", isSelected ? "text-purple-600" : "text-gray-600")} />}
+                        {iconName === 'Users' && <Users size={24} className={cn("transition-colors", isSelected ? "text-purple-600" : "text-gray-600")} />}
+                        {iconName === 'FolderOpen' && <FolderOpen size={24} className={cn("transition-colors", isSelected ? "text-purple-600" : "text-gray-600")} />}
+                        {iconName === 'Settings' && <Settings size={24} className={cn("transition-colors", isSelected ? "text-purple-600" : "text-gray-600")} />}
+                        {iconName === 'Mail' && <Mail size={24} className={cn("transition-colors", isSelected ? "text-purple-600" : "text-gray-600")} />}
+                        {iconName === 'Calendar' && <Calendar size={24} className={cn("transition-colors", isSelected ? "text-purple-600" : "text-gray-600")} />}
+                        {iconName === 'Star' && <Star size={24} className={cn("transition-colors", isSelected ? "text-purple-600" : "text-gray-600")} />}
+                        {iconName === 'Heart' && <Heart size={24} className={cn("transition-colors", isSelected ? "text-purple-600" : "text-gray-600")} />}
+                        {iconName === 'MessageSquare' && <MessageSquare size={24} className={cn("transition-colors", isSelected ? "text-purple-600" : "text-gray-600")} />}
+                        {iconName === 'Phone' && <Phone size={24} className={cn("transition-colors", isSelected ? "text-purple-600" : "text-gray-600")} />}
+                        {iconName === 'Briefcase' && <Briefcase size={24} className={cn("transition-colors", isSelected ? "text-purple-600" : "text-gray-600")} />}
+                        {iconName === 'CheckSquare' && <CheckSquare size={24} className={cn("transition-colors", isSelected ? "text-purple-600" : "text-gray-600")} />}
+                        {iconName === 'TrendingUp' && <TrendingUp size={24} className={cn("transition-colors", isSelected ? "text-purple-600" : "text-gray-600")} />}
+                        {iconName === 'BarChart3' && <BarChart3 size={24} className={cn("transition-colors", isSelected ? "text-purple-600" : "text-gray-600")} />}
+                        {iconName === 'Clock' && <Clock size={24} className={cn("transition-colors", isSelected ? "text-purple-600" : "text-gray-600")} />}
+                        {iconName === 'AlertTriangle' && <AlertTriangle size={24} className={cn("transition-colors", isSelected ? "text-purple-600" : "text-gray-600")} />}
+                        {iconName === 'CheckCircle' && <CheckCircle size={24} className={cn("transition-colors", isSelected ? "text-purple-600" : "text-gray-600")} />}
                       </div>
                       <span className="text-xs text-gray-600 mt-1">{iconName}</span>
                     </button>

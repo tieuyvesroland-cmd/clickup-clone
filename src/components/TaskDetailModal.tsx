@@ -630,12 +630,13 @@ export default function TaskDetailModal({ open, onOpenChange, task: initialTask 
               {/* Department + Project */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
+                  <Label className="text-sm font-medium text-muted-foreground mb-1 block">Département</Label>
                   {/* Department Dropdown */}
                   <div className="relative">
                     <button
                       type="button"
                       onClick={() => setIsDepartmentDropdownOpen(!isDepartmentDropdownOpen)}
-                      className="w-full px-3 py-2 text-left border border rounded-md bg-background hover:bg-accent hover:text-accent-foreground flex items-center gap-3"
+                      className="w-full px-3 py-2 text-left border border rounded-md bg-background hover:bg-accent hover:text-accent-foreground flex items-center gap-2"
                     >
                       {task.departmentId && departments.find(d => d.id === task.departmentId) ? (
                         <DepartmentAvatar 

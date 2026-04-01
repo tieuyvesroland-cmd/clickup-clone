@@ -635,17 +635,8 @@ export default function TaskDetailModal({ open, onOpenChange, task: initialTask 
                     items={departments?.map(d => ({
                       value: d.id,
                       label: d.name,
-                      icon: (
-                        <div className="flex items-center gap-2">
-                          <DepartmentAvatar 
-                            iconName={d?.icon} 
-                            color={d?.color} 
-                            size="sm" 
-                            className="mr-2" 
-                          />
-                          <span>{d.name}</span>
-                        </div>
-                      )
+                      icon: d.icon,
+                      color: d.color
                     })) || []}
                   />
                 </div>

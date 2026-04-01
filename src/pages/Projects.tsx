@@ -657,9 +657,8 @@ export default function Projects() {
                     iconName={dept?.icon} 
                     color={dept?.color} 
                     size="sm" 
-                    className="mr-2" 
                   />
-                  <span>{dept.name}</span>
+                  <span className="ml-2">{dept.name}</span>
                 </div>
               )
             }))

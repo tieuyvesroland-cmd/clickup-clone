@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-heading: 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    --background: 0 0% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 24 95% 53%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+
+    --radius: 0.75rem;
+
+    /* Workspace theme colors - dynamically overridden */
+    --ws-primary: 221 83% 53%;
+    --ws-accent: 24 95% 53%;
+
+    /* Sidebar */
+    --sidebar-bg: 222 47% 11%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-muted: 217 33% 17%;
+    --sidebar-active: var(--ws-primary);
+    --sidebar-hover: 217 33% 20%;
+
+    --sidebar-background: 222 47% 11%;
+    --sidebar-primary: 221 83% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 217 33% 20%;
+    --sidebar-ring: 221 83% 53%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--ws-primary)), hsl(var(--ws-accent)));
+    --gradient-hero: linear-gradient(135deg, hsl(221 83% 53%), hsl(262 83% 58%), hsl(24 95% 53%));
+    --gradient-dark: linear-gradient(135deg, hsl(222 47% 8%), hsl(222 47% 15%));
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.07), 0 2px 4px -2px hsl(0 0% 0% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.08), 0 4px 6px -4px hsl(0 0% 0% / 0.04);
+    --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.08), 0 8px 10px -6px hsl(0 0% 0% / 0.04);
+    --shadow-glow: 0 0 20px hsl(var(--ws-primary) / 0.15);
+
+    /* Progress colors */
+    --progress-low: 0 84% 60%;
+    --progress-mid: 25 95% 53%;
+    --progress-high: 142 71% 45%;
+
+    /* Priority colors */
+    --priority-urgent: 0 84% 60%;
+    --priority-high: 25 95% 53%;
+    --priority-normal: 221 83% 53%;
+    --priority-low: 215 16% 65%;
+
+    /* Role colors */
+    --role-admin: 262 83% 58%;
+    --role-editor: 221 83% 53%;
+    --role-commenter: 25 95% 53%;
+    --role-reader: 215 16% 65%;
+
+    /* Status colors */
+    --status-todo: 215 16% 65%;
+    --status-progress: 221 83% 53%;
+    --status-review: 25 95% 53%;
+    --status-done: 142 71% 45%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 96%;
+
+    --card: 222 47% 9%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 222 47% 9%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 24 95% 53%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 31%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 221 83% 53%;
+
+    --sidebar-bg: 222 47% 5%;
+    --sidebar-foreground: 210 40% 90%;
+    --sidebar-muted: 217 33% 12%;
+    --sidebar-hover: 217 33% 15%;
+
+    --sidebar-background: 222 47% 5%;
+    --sidebar-primary: 221 83% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 33% 12%;
+    --sidebar-accent-foreground: 210 40% 90%;
+    --sidebar-border: 217 33% 15%;
+    --sidebar-ring: 221 83% 53%;
+  }
+
+  /* Workspace themes */
+  [data-theme="imhotep"] {
+    --ws-primary: 221 83% 53%;
+    --ws-accent: 24 95% 53%;
+    --primary: 221 83% 53%;
+    --accent: 24 95% 53%;
+    --ring: 221 83% 53%;
+    --sidebar-primary: 221 83% 53%;
+    --sidebar-ring: 221 83% 53%;
+  }
+
+  [data-theme="gamr"] {
+    --ws-primary: 245 58% 20%;
+    --ws-accent: 262 83% 58%;
+    --primary: 262 83% 58%;
+    --accent: 245 58% 20%;
+    --ring: 262 83% 58%;
+    --sidebar-primary: 262 83% 58%;
+    --sidebar-ring: 262 83% 58%;
+  }
+
+  [data-theme="asp"] {
+    --ws-primary: 199 89% 48%;
+    --ws-accent: 199 89% 38%;
+    --primary: 199 89% 48%;
+    --accent: 199 89% 38%;
+    --ring: 199 89% 48%;
+    --sidebar-primary: 199 89% 48%;
+    --sidebar-ring: 199 89% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl;
+    box-shadow: var(--shadow-md);
+  }
+  .stat-card {
+    @apply bg-card rounded-xl p-6 border border-border/50 transition-all duration-200 hover:scale-[1.02] cursor-pointer;
+    box-shadow: var(--shadow-sm);
+  }
+  .stat-card:hover {
+    box-shadow: var(--shadow-lg);
+  }
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150;
+    color: hsl(var(--sidebar-foreground) / 0.7);
+  }
+  .sidebar-item:hover {
+    background: hsl(var(--sidebar-hover));
+    color: hsl(var(--sidebar-foreground));
+  }
+  .sidebar-item.active {
+    background: hsl(var(--ws-primary) / 0.15);
+    color: hsl(var(--ws-primary));
+  }
+  .ws-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-all duration-200;
+    background: hsl(var(--ws-primary));
+    color: hsl(var(--primary-foreground));
+  }
+  .ws-button:hover {
+    filter: brightness(1.1);
+    box-shadow: var(--shadow-glow);
+  }
+  .progress-bar {
+    @apply h-2 rounded-full overflow-hidden;
+    background: hsl(var(--muted));
+  }
+  .kanban-card {
+    @apply bg-card rounded-lg p-4 border border-border/50 cursor-pointer transition-all duration-200;
+    box-shadow: var(--shadow-sm);
+  }
+  .kanban-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+  .badge-priority-urgent {
+    @apply text-xs font-semibold px-2 py-0.5 rounded-full;
+    background: hsl(var(--priority-urgent) / 0.15);
+    color: hsl(var(--priority-urgent));
+  }
+  .badge-priority-high {
+    @apply text-xs font-semibold px-2 py-0.5 rounded-full;
+    background: hsl(var(--priority-high) / 0.15);
+    color: hsl(var(--priority-high));
+  }
+  .badge-priority-normal {
+    @apply text-xs font-semibold px-2 py-0.5 rounded-full;
+    background: hsl(var(--priority-normal) / 0.15);
+    color: hsl(var(--priority-normal));
+  }
+  .badge-priority-low {
+    @apply text-xs font-semibold px-2 py-0.5 rounded-full;
+    background: hsl(var(--priority-low) / 0.15);
+    color: hsl(var(--priority-low));
+  }
+  .badge-role-admin {
+    @apply text-xs font-semibold px-2 py-0.5 rounded-full;
+    background: hsl(var(--role-admin) / 0.15);
+    color: hsl(var(--role-admin));
+  }
+  .badge-role-editor {
+    @apply text-xs font-semibold px-2 py-0.5 rounded-full;
+    background: hsl(var(--role-editor) / 0.15);
+    color: hsl(var(--role-editor));
+  }
+  .badge-role-commenter {
+    @apply text-xs font-semibold px-2 py-0.5 rounded-full;
+    background: hsl(var(--role-commenter) / 0.15);
+    color: hsl(var(--role-commenter));
+  }
+  .badge-role-reader {
+    @apply text-xs font-semibold px-2 py-0.5 rounded-full;
+    background: hsl(var(--role-reader) / 0.15);
+    color: hsl(var(--role-reader));
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Prevent Google Translate from modifying React DOM */
+  .notranslate {
+    translate: no;
+  }
+}

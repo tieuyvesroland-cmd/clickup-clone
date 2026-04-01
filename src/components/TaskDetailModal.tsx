@@ -11,7 +11,7 @@ import { CustomDropdown, CustomMultiDropdown } from '@/components/ui/custom-drop
 import { DepartmentAvatar } from '@/components/DepartmentAvatar';
 import { 
   Star, Share2, Maximize2, Minimize2, X, CalendarIcon,
-  Paperclip, Send, Plus, Trash2, Save, Download, Eye, Crown, Eye as EyeIcon, MessageSquare
+  Paperclip, Send, Plus, Trash2, Save, Download, Eye, Crown, Eye as EyeIcon, MessageSquare, ChevronDown
 } from 'lucide-react';
 import { format, formatDistanceToNow } from 'date-fns';
 import { fr } from 'date-fns/locale';
@@ -45,6 +45,8 @@ interface Activity {
 export default function TaskDetailModal({ open, onOpenChange, task: initialTask }: TaskDetailModalProps) {
   // Guard clause
   if (!initialTask) return null;
+
+  const [isDepartmentDropdownOpen, setIsDepartmentDropdownOpen] = useState(false);
 
   const { 
     updateTask, deleteTask, users, projects, departments, tags, 
@@ -629,16 +631,53 @@ export default function TaskDetailModal({ open, onOpenChange, task: initialTask 
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label className="text-sm font-medium mb-2 block">Département</Label>
-                  <CustomDropdown
-                    value={task.departmentId}
-                    onValueChange={handleDepartmentChange}
-                    items={departments?.map(d => ({
-                      value: d.id,
-                      label: d.name,
-                      icon: d.icon,
-                      color: d.color
-                    })) || []}
-                  />
+                  {/* Department Dropdown */}
+                <div className="relative">
+                  <Label className="text-sm font-medium mb-2 block">Département</Label>
+                  <button
+                    type="button"
+                    onClick={() => setIsDepartmentDropdownOpen(!isDepartmentDropdownOpen)}
+                    className="w-full px-3 py-2 text-left border border rounded-md bg-background hover:bg-accent hover:text-accent-foreground flex items-center gap-2"
+                  >
+                    {task.departmentId && departments.find(d => d.id === task.departmentId) ? (
+                      <DepartmentAvatar 
+                        iconName={departments.find(d => d.id === task.departmentId)?.icon} 
+                        color={departments.find(d => d.id === task.departmentId)?.color} 
+                        size="sm" 
+                      />
+                    ) : (
+                      <span className="text-muted-foreground">Sélectionner un département</span>
+                    )}
+                    <span className="flex-1 truncate">
+                      {departments.find(d => d.id === task.departmentId)?.name || 'Sélectionner un département'}
+                    </span>
+                    <ChevronDown className="h-4 w-4" />
+                  </button>
+                  
+                  {/* Department Dropdown Content */}
+                  {isDepartmentDropdownOpen && (
+                    <div className="absolute z-50 w-full mt-1 bg-white border border rounded-md shadow-lg max-h-60 overflow-y-auto">
+                      {departments?.map((d) => (
+                        <button
+                          key={d.id}
+                          type="button"
+                          onClick={() => {
+                            handleDepartmentChange(d.id);
+                            setIsDepartmentDropdownOpen(false);
+                          }}
+                          className="w-full px-3 py-2 text-left hover:bg-gray-100 flex items-center gap-2"
+                        >
+                          <DepartmentAvatar 
+                            iconName={d?.icon} 
+                            color={d?.color} 
+                            size="sm" 
+                          />
+                          <span>{d.name}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
                 </div>
                 <div>
                   <Label className="text-sm font-medium mb-2 block">Projet</Label>

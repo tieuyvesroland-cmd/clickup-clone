@@ -5,7 +5,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { X, Search } from 'lucide-react';
+import { X, Search, Building2, Users, FolderOpen, Settings, Mail, Calendar, Star, Heart, MessageSquare, Phone, Briefcase, CheckSquare, TrendingUp, BarChart3, Clock, AlertTriangle, CheckCircle } from 'lucide-react';
 import { DepartmentIconColorPicker } from '@/components/ui/department-icon-color-picker';
 import { DepartmentAvatar } from '@/components/DepartmentAvatar';
 import { useApp } from '@/contexts/AppContext';
@@ -136,8 +136,45 @@ export default function DepartmentModal({ open, onOpenChange }: DepartmentModalP
               </div>
             </div>
           </div>
-          
-          {/* Members Selector */}
+            
+            {/* Grille de choix d'icônes */}
+            <div>
+              <Label className="text-base font-semibold">Icône du département</Label>
+              <div className="grid grid-cols-6 gap-3 mt-2">
+                {['Building2', 'Users', 'FolderOpen', 'Settings', 'Mail', 'Calendar', 'Star', 'Heart', 'MessageSquare', 'Phone', 'Briefcase', 'CheckSquare', 'TrendingUp', 'BarChart3', 'Clock', 'AlertTriangle', 'CheckCircle'].map((iconName, index) => {
+                  const isSelected = deptIcon === iconName;
+                  return (
+                    <button
+                      key={iconName}
+                      type="button"
+                      onClick={() => setDeptIcon(iconName)}
+                      className={cn(
+                        "flex flex-col items-center justify-center p-3 rounded-lg border-2 transition-all hover:border-purple-500 hover:shadow-md",
+                        isSelected 
+                          ? "border-purple-500 bg-purple-50 shadow-lg ring-2 ring-purple-500 ring-offset-2" 
+                          : "border-gray-200 hover:border-gray-300"
+                      )}
+                    >
+                      <div className="text-2xl mb-1">
+                        {React.createElement(
+                          require('lucide-react')[iconName as keyof typeof import('lucide-react')],
+                          { 
+                            size: 24,
+                            className: cn(
+                              "transition-colors",
+                              isSelected ? "text-purple-600" : "text-gray-600"
+                            )
+                          }
+                        )}
+                      </div>
+                      <span className="text-xs text-gray-600 mt-1">{iconName}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            
+            {/* Members Selector */}
           <div>
             <Label>Membres</Label>
             <div className="relative mt-1">

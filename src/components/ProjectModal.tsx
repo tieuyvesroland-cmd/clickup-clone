@@ -13,6 +13,7 @@ import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
 import { useApp } from '@/contexts/AppContext';
+import { DepartmentAvatar } from '@/components/DepartmentAvatar';
 
 interface ProjectModalProps {
   open: boolean;
@@ -105,15 +106,20 @@ export function ProjectModal({ open, onOpenChange }: ProjectModalProps) {
                   <Button
                     type="button"
                     variant="outline"
-                    onClick={() => setIconColorPickerOpen(true)}
-                    className="flex items-center gap-2"
+                    onClick={() => {
+                      setFormData({ ...formData, showEmojiColorPicker: !formData.showEmojiColorPicker });
+                    }}
+                    className="flex items-center gap-2 px-3 py-2"
                   >
-                    <div 
-                      className="flex h-6 w-6 items-center justify-center rounded-lg text-sm"
-                      style={{ backgroundColor: formData.color + '20' }}
-                    >
-                      {formData.emoji}
-                    </div>
+                    {formData.departmentId && departments.find(d => d.id === formData.departmentId) ? (
+                      <DepartmentAvatar 
+                        iconName={departments.find(d => d.id === formData.departmentId)?.icon} 
+                        color={departments.find(d => d.id === formData.departmentId)?.color} 
+                        size="sm" 
+                      />
+                    ) : (
+                      <span className="text-base">📁</span>
+                    )}
                     <span>Icône/Couleur</span>
                   </Button>
                 </div>
@@ -128,7 +134,16 @@ export function ProjectModal({ open, onOpenChange }: ProjectModalProps) {
                   options={departments.filter(d => d.workspaceId === currentWorkspace.id).map((dept) => ({
                     id: dept.id,
                     name: dept.name,
-                    emoji: dept.icon
+                    icon: (
+                      <div className="flex items-center gap-2">
+                        <DepartmentAvatar 
+                          iconName={dept?.icon} 
+                          color={dept?.color} 
+                          size="sm" 
+                        />
+                        <span>{dept.name}</span>
+                      </div>
+                    )
                   }))}
                   className="mt-2"
                 />

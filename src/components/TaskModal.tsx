@@ -424,7 +424,11 @@ export default function TaskModal({ open, onOpenChange, defaultProjectId, hidePr
                         }}
                         className="w-full px-3 py-2 text-left hover:bg-gray-100 flex items-center gap-2"
                       >
-                        <span className="text-lg">{dept.icon}</span>
+                        <DepartmentAvatar
+                          iconName={dept?.icon}
+                          color={dept?.color}
+                          size="sm"
+                        />
                         <span>{dept.name}</span>
                       </button>
                     ))}

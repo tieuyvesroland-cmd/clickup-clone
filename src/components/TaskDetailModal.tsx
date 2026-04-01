@@ -630,7 +630,7 @@ export default function TaskDetailModal({ open, onOpenChange, task: initialTask 
               {/* Department + Project */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label className="text-sm font-medium text-muted-foreground mb-1 block">Département</Label>
+                  <Label className="text-sm font-medium mb-2 block">Département</Label>
                   {/* Department Dropdown */}
                   <div className="relative">
                     <button

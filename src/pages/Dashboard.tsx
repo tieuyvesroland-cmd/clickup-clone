@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '@/contexts/AppContext';
-import { BarChart3, CheckCircle, Clock, AlertTriangle, TrendingUp, Loader2, Plus, Building2, Users, FolderOpen, MessageSquare, ChevronRight, Search, LayoutGrid, List, MoreHorizontal, Edit, Star, Trash2, Calendar, Tag, Building, FolderPlus, ArrowLeft } from 'lucide-react';
+import { BarChart3, CheckCircle, CheckSquare, Clock, AlertTriangle, TrendingUp, Loader2, Plus, Building2, Users, FolderOpen, MessageSquare, ChevronRight, Search, LayoutGrid, List, MoreHorizontal, Edit, Star, Trash2, Calendar, Tag, Building, FolderPlus, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -34,7 +34,7 @@ export default function Dashboard() {
   
   // New states for detailed view system
   const [appViewMode, setAppViewMode] = useState<'dashboard' | 'list'>('dashboard');
-  const [selectedCategory, setSelectedCategory] = useState<'todo' | 'in_progress' | 'overdue' | 'in_review' | 'done' | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<'all' | 'todo' | 'in_progress' | 'overdue' | 'in_review' | 'done' | null>(null);
   
   // Return loading state if context is not ready
   if (!currentUser || !currentWorkspace || !users || !activities) {
@@ -142,7 +142,7 @@ export default function Dashboard() {
   };
 
   // Interactive filter handler for detailed view
-  const handleCategoryClick = (category: 'todo' | 'in_progress' | 'overdue' | 'in_review' | 'done') => {
+  const handleCategoryClick = (category: 'all' | 'todo' | 'in_progress' | 'overdue' | 'in_review' | 'done') => {
     setSelectedCategory(category);
     setAppViewMode('list');
   };
@@ -157,7 +157,7 @@ export default function Dashboard() {
     let filtered = allTasks;
     
     // Apply category filter if in list view
-    if (appViewMode === 'list' && selectedCategory) {
+    if (appViewMode === 'list' && selectedCategory && selectedCategory !== 'all') {
       filtered = filtered.filter(task => task.status === selectedCategory);
     }
     
@@ -223,76 +223,96 @@ export default function Dashboard() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-6">
-        {/* 1. TOP: Category Counters - New Order and Interactive System */}
-        <div className="flex flex-wrap gap-3 mb-8">
-          {/* Bouton "À faire" - Bleu */}
+        {/* 1. TOP: Category Counters - New Order with Total des tâches as first card */}
+        <div className="grid grid-cols-6 gap-2 mb-8">
+          {/* Carte "Total des tâches" - Bleu - PREMIÈRE CARTE */}
           <button
-            onClick={() => handleCategoryClick('todo')}
+            onClick={() => handleCategoryClick('all')}
             className={cn(
-              "px-4 py-2 rounded-lg border-2 transition-all font-medium flex items-center gap-2",
-              selectedCategory === 'todo' 
+              "px-3 py-2 rounded-lg border-2 transition-all font-medium flex items-center gap-2 text-xs",
+              selectedCategory === 'all' 
                 ? "border-blue-500 bg-blue-50 text-blue-700" 
                 : "border-gray-200 bg-white text-gray-600 hover:border-gray-300"
             )}
           >
-            <Clock className="h-4 w-4 text-blue-600" />
-            À faire ({allTasks.filter(t => t.status === 'todo').length})
+            <CheckSquare className="h-4 w-4 text-blue-600" />
+            <span className="font-medium">Total des tâches</span>
+            <span className="ml-1 font-bold">({allTasks.length})</span>
           </button>
           
-          {/* Bouton "En cours" - Orange */}
+          {/* Carte "À faire" - Indigo */}
+          <button
+            onClick={() => handleCategoryClick('todo')}
+            className={cn(
+              "px-3 py-2 rounded-lg border-2 transition-all font-medium flex items-center gap-2 text-xs",
+              selectedCategory === 'todo' 
+                ? "border-indigo-500 bg-indigo-50 text-indigo-700" 
+                : "border-gray-200 bg-white text-gray-600 hover:border-gray-300"
+            )}
+          >
+            <Clock className="h-4 w-4 text-indigo-600" />
+            <span className="font-medium">À faire</span>
+            <span className="ml-1">({allTasks.filter(t => t.status === 'todo').length})</span>
+          </button>
+          
+          {/* Carte "En cours" - Orange */}
           <button
             onClick={() => handleCategoryClick('in_progress')}
             className={cn(
-              "px-4 py-2 rounded-lg border-2 transition-all font-medium flex items-center gap-2",
+              "px-3 py-2 rounded-lg border-2 transition-all font-medium flex items-center gap-2 text-xs",
               selectedCategory === 'in_progress' 
                 ? "border-orange-500 bg-orange-50 text-orange-700" 
                 : "border-gray-200 bg-white text-gray-600 hover:border-gray-300"
             )}
           >
             <Clock className="h-4 w-4 text-orange-600" />
-            En cours ({allTasks.filter(t => t.status === 'in_progress').length})
+            <span className="font-medium">En cours</span>
+            <span className="ml-1">({allTasks.filter(t => t.status === 'in_progress').length})</span>
           </button>
           
-          {/* Bouton "En retard" - Rouge */}
+          {/* Carte "En retard" - Rouge */}
           <button
             onClick={() => handleCategoryClick('overdue')}
             className={cn(
-              "px-4 py-2 rounded-lg border-2 transition-all font-medium flex items-center gap-2",
+              "px-3 py-2 rounded-lg border-2 transition-all font-medium flex items-center gap-2 text-xs",
               selectedCategory === 'overdue' 
                 ? "border-red-500 bg-red-50 text-red-700" 
                 : "border-gray-200 bg-white text-gray-600 hover:border-gray-300"
             )}
           >
             <AlertTriangle className="h-4 w-4 text-red-600" />
-            En retard ({allTasks.filter(t => new Date(t.dueDate) < new Date() && t.status !== 'done').length})
+            <span className="font-medium">En retard</span>
+            <span className="ml-1">({allTasks.filter(t => new Date(t.dueDate) < new Date() && t.status !== 'done').length})</span>
           </button>
           
-          {/* Bouton "En révision" - Violet */}
+          {/* Carte "En révision" - Violet */}
           <button
             onClick={() => handleCategoryClick('in_review')}
             className={cn(
-              "px-4 py-2 rounded-lg border-2 transition-all font-medium flex items-center gap-2",
+              "px-3 py-2 rounded-lg border-2 transition-all font-medium flex items-center gap-2 text-xs",
               selectedCategory === 'in_review' 
                 ? "border-purple-500 bg-purple-50 text-purple-700" 
                 : "border-gray-200 bg-white text-gray-600 hover:border-gray-300"
             )}
           >
             <AlertTriangle className="h-4 w-4 text-purple-600" />
-            En révision ({allTasks.filter(t => t.status === 'in_review').length})
+            <span className="font-medium">En révision</span>
+            <span className="ml-1">({allTasks.filter(t => t.status === 'in_review').length})</span>
           </button>
           
-          {/* Bouton "Terminé" - Vert */}
+          {/* Carte "Terminé" - Vert */}
           <button
             onClick={() => handleCategoryClick('done')}
             className={cn(
-              "px-4 py-2 rounded-lg border-2 transition-all font-medium flex items-center gap-2",
+              "px-3 py-2 rounded-lg border-2 transition-all font-medium flex items-center gap-2 text-xs",
               selectedCategory === 'done' 
                 ? "border-green-500 bg-green-50 text-green-700" 
                 : "border-gray-200 bg-white text-gray-600 hover:border-gray-300"
             )}
           >
             <CheckCircle className="h-4 w-4 text-green-600" />
-            Terminé ({allTasks.filter(t => t.status === 'done').length})
+            <span className="font-medium">Terminé</span>
+            <span className="ml-1">({allTasks.filter(t => t.status === 'done').length})</span>
           </button>
         </div>
 
@@ -738,12 +758,14 @@ export default function Dashboard() {
             {/* Category Title */}
             <div className="mb-6">
               <h2 className="text-2xl font-bold text-gray-900">
+                {selectedCategory === 'all' && 'Total des tâches'}
                 {selectedCategory === 'todo' && 'À faire'}
                 {selectedCategory === 'in_progress' && 'En cours'}
                 {selectedCategory === 'overdue' && 'En retard'}
                 {selectedCategory === 'in_review' && 'En révision'}
                 {selectedCategory === 'done' && 'Terminé'}
                 {' ('}
+                {selectedCategory === 'all' && allTasks.length}
                 {selectedCategory === 'todo' && allTasks.filter(t => t.status === 'todo').length}
                 {selectedCategory === 'in_progress' && allTasks.filter(t => t.status === 'in_progress').length}
                 {selectedCategory === 'overdue' && allTasks.filter(t => new Date(t.dueDate) < new Date() && t.status !== 'done').length}

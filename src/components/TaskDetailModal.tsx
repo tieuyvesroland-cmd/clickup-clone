@@ -630,29 +630,27 @@ export default function TaskDetailModal({ open, onOpenChange, task: initialTask 
               {/* Department + Project */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label className="text-sm font-medium mb-2 block">Département</Label>
                   {/* Department Dropdown */}
-                <div className="relative">
-                  <Label className="text-sm font-medium mb-2 block">Département</Label>
-                  <button
-                    type="button"
-                    onClick={() => setIsDepartmentDropdownOpen(!isDepartmentDropdownOpen)}
-                    className="w-full px-3 py-2 text-left border border rounded-md bg-background hover:bg-accent hover:text-accent-foreground flex items-center gap-2"
-                  >
-                    {task.departmentId && departments.find(d => d.id === task.departmentId) ? (
-                      <DepartmentAvatar 
-                        iconName={departments.find(d => d.id === task.departmentId)?.icon} 
-                        color={departments.find(d => d.id === task.departmentId)?.color} 
-                        size="sm" 
-                      />
-                    ) : (
-                      <span className="text-muted-foreground">Sélectionner un département</span>
-                    )}
-                    <span className="flex-1 truncate">
-                      {departments.find(d => d.id === task.departmentId)?.name || 'Sélectionner un département'}
-                    </span>
-                    <ChevronDown className="h-4 w-4" />
-                  </button>
+                  <div className="relative">
+                    <button
+                      type="button"
+                      onClick={() => setIsDepartmentDropdownOpen(!isDepartmentDropdownOpen)}
+                      className="w-full px-3 py-2 text-left border border rounded-md bg-background hover:bg-accent hover:text-accent-foreground flex items-center gap-3"
+                    >
+                      {task.departmentId && departments.find(d => d.id === task.departmentId) ? (
+                        <DepartmentAvatar 
+                          iconName={departments.find(d => d.id === task.departmentId)?.icon} 
+                          color={departments.find(d => d.id === task.departmentId)?.color} 
+                          size="sm" 
+                        />
+                      ) : (
+                        <span className="text-muted-foreground">Sélectionner un département</span>
+                      )}
+                      <span className="flex-1 truncate">
+                        {departments.find(d => d.id === task.departmentId)?.name || 'Sélectionner un département'}
+                      </span>
+                      <ChevronDown className="h-4 w-4" />
+                    </button>
                   
                   {/* Department Dropdown Content */}
                   {isDepartmentDropdownOpen && (

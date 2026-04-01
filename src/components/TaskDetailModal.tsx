@@ -8,6 +8,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { CustomDropdown, CustomMultiDropdown } from '@/components/ui/custom-dropdown';
+import { DepartmentAvatar } from '@/components/DepartmentAvatar';
 import { 
   Star, Share2, Maximize2, Minimize2, X, CalendarIcon,
   Paperclip, Send, Plus, Trash2, Save, Download, Eye, Crown, Eye as EyeIcon, MessageSquare
@@ -634,7 +635,17 @@ export default function TaskDetailModal({ open, onOpenChange, task: initialTask 
                     items={departments?.map(d => ({
                       value: d.id,
                       label: d.name,
-                      icon: d.icon
+                      icon: (
+                        <div className="flex items-center gap-2">
+                          <DepartmentAvatar 
+                            iconName={d?.icon} 
+                            color={d?.color} 
+                            size="sm" 
+                            className="mr-2" 
+                          />
+                          <span>{d.name}</span>
+                        </div>
+                      )
                     })) || []}
                   />
                 </div>

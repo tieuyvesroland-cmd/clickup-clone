@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { RemoveMemberButton } from '@/components/RemoveMemberButton';
+import { DepartmentAvatar } from '@/components/DepartmentAvatar';
 import { getProgressColor, getInitials } from '@/data/mockData';
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator
@@ -220,7 +221,11 @@ export default function AppSidebar() {
                 return (
                   <div key={dept.id} className="mt-2">
                     <div className="sidebar-item text-xs font-semibold uppercase tracking-wider opacity-50 flex items-center gap-2">
-                      <span className="text-base">{dept.icon}</span>
+                      <DepartmentAvatar 
+                        iconName={dept?.icon} 
+                        color={dept?.color} 
+                        size="sm" 
+                      />
                       {dept.name}
                     </div>
                     {deptProjects.map(project => {

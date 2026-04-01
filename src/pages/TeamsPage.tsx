@@ -13,6 +13,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Mail, Phone, MoreHorizontal, Eye, Edit, MessageSquare, Trash2, Plus, Briefcase, Calendar, Users, CheckSquare, PhoneCall, X } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
 import { CustomDropdown } from '@/components/ui/custom-dropdown';
+import { DepartmentAvatar } from '@/components/DepartmentAvatar';
 import { toast } from 'sonner';
 
 const roleBadgeVariant: Record<UserRole, 'admin' | 'editor' | 'commenter' | 'reader'> = {
@@ -185,7 +186,14 @@ export default function TeamsPage() {
               </div>
               <div className="space-y-2 text-sm text-muted-foreground">
                 <p className="flex items-center gap-2"><Mail className="h-3 w-3" /> {u.email}</p>
-                {dept && <p className="flex items-center gap-2"><span>{dept.icon}</span> {dept.name}</p>}
+                {dept && <p className="flex items-center gap-2">
+                  <DepartmentAvatar 
+                    iconName={dept?.icon} 
+                    color={dept?.color} 
+                    size="sm" 
+                  /> 
+                  {dept.name}
+                </p>}
                 <p>{userTasks} tâche(s) assignée(s)</p>
                 <p className="text-xs">Rejoint le {new Date(u.joinDate).toLocaleDateString('fr-FR')}</p>
               </div>

@@ -14,6 +14,7 @@ import { getInitials, getProgressColor, statusLabels, priorityLabels } from '@/d
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import type { TaskStatus } from '@/data/mockData';
+import { DepartmentAvatar } from '@/components/DepartmentAvatar';
 
 const columns: { key: TaskStatus; label: string }[] = [
   { key: 'todo', label: 'À faire' },
@@ -191,9 +192,11 @@ export default function DepartmentDetail() {
       {/* Header with back button */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <div className="flex h-14 w-14 items-center justify-center rounded-xl text-3xl" style={{ background: dept.color + '20' }}>
-            {dept.icon}
-          </div>
+<DepartmentAvatar
+  iconName={dept.icon}
+  color={dept.color}
+  size="xl"
+/>
           <div>
             <h1 className="font-heading text-2xl font-bold text-foreground">{dept.name}</h1>
             <p className="text-sm text-muted-foreground">{dept.description}</p>

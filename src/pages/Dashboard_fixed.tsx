@@ -6,9 +6,10 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
-import { TaskDetailModal } from '@/components/TaskDetailModal';
+import TaskDetailModal from '@/components/TaskDetailModal';
 import { ProjectModal } from '@/components/ProjectModal';
-import { TaskModal } from '@/components/TaskModal';
+import TaskModal from '@/components/TaskModal';
+import { DepartmentAvatar } from '@/components/DepartmentAvatar';
 import { getInitials, timeAgo, getProgressColor, statusLabels, priorityLabels } from '@/data/mockData';
 import { cn } from '@/lib/utils';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
@@ -433,9 +434,11 @@ export default function Dashboard() {
                   className="stat-card text-left p-4"
                 >
                   <div className="flex items-center gap-3 mb-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg text-lg" style={{ background: dept.color + '20' }}>
-                      {dept.icon}
-                    </div>
+                    <DepartmentAvatar
+                      iconName={dept?.icon}
+                      color={dept?.color}
+                      size="md"
+                    />
                     <div className="flex-1 min-w-0">
                       <h4 className="font-medium text-foreground truncate">{dept.name}</h4>
                       <p className="text-xs text-muted-foreground truncate">{dept.description}</p>

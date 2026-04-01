@@ -1,5 +1,6 @@
 import React from 'react';
 import { cn } from '@/lib/utils';
+import { DepartmentIcon } from '@/components/DepartmentIcon';
 
 interface DepartmentAvatarProps {
   iconName: string;
@@ -17,11 +18,11 @@ const sizeClasses = {
   xl: 'w-20 h-20'
 };
 
-const textSizes = {
-  sm: 'text-base',
-  md: 'text-2xl',
-  lg: 'text-3xl',
-  xl: 'text-4xl'
+const iconSizes = {
+  sm: 16,
+  md: 24,
+  lg: 32,
+  xl: 40
 };
 
 export function DepartmentAvatar({
@@ -48,12 +49,12 @@ export function DepartmentAvatar({
       }}
       onClick={onClick}
     >
-      <span 
-        className={textSizes[size]}
-        style={{ color }}
-      >
-        {iconName}
-      </span>
+      {/* ✅ UTILISE DepartmentIcon au lieu d'afficher le texte */}
+      <DepartmentIcon 
+        iconName={iconName} 
+        color={color} 
+        size={iconSizes[size]} 
+      />
     </div>
   );
 }

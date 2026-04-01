@@ -11,6 +11,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import TaskDetailModal from '@/components/TaskDetailModal';
 import TaskModal from '@/components/TaskModal';
 import { RemoveMemberButton } from '@/components/RemoveMemberButton';
+import { DepartmentAvatar } from '@/components/DepartmentAvatar';
 import { getInitials, statusLabels, priorityLabels } from '@/data/mockData';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
@@ -251,7 +252,15 @@ export default function ProjectDetail() {
           <div>
             <h1 className="font-heading text-2xl font-bold text-foreground">{project.name}</h1>
             <div className="flex items-center gap-1 text-sm text-muted-foreground">
-              <span>{departments.find(d => d.id === project.departmentId)?.icon || '📁'}</span>
+              {departments.find(d => d.id === project.departmentId) ? (
+                <DepartmentAvatar 
+                  iconName={departments.find(d => d.id === project.departmentId)?.icon} 
+                  color={departments.find(d => d.id === project.departmentId)?.color} 
+                  size="sm" 
+                />
+              ) : (
+                <span>📁</span>
+              )}
               {departments.find(d => d.id === project.departmentId)?.name || <span className="italic">Aucun département</span>}
             </div>
             <p className="text-sm text-muted-foreground">{project.description}</p>

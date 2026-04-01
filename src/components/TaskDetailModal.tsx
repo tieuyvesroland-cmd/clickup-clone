@@ -636,21 +636,23 @@ export default function TaskDetailModal({ open, onOpenChange, task: initialTask 
                     <button
                       type="button"
                       onClick={() => setIsDepartmentDropdownOpen(!isDepartmentDropdownOpen)}
-                      className="w-full px-3 py-2 text-left border border rounded-md bg-background hover:bg-accent hover:text-accent-foreground flex items-center gap-2"
+                      className="w-full h-9 rounded-md px-3 py-2 text-left border border-input bg-background hover:bg-accent hover:text-accent-foreground font-normal justify-between flex items-center gap-2"
                     >
-                      {task.departmentId && departments.find(d => d.id === task.departmentId) ? (
-                        <DepartmentAvatar 
-                          iconName={departments.find(d => d.id === task.departmentId)?.icon} 
-                          color={departments.find(d => d.id === task.departmentId)?.color} 
-                          size="sm" 
-                        />
-                      ) : (
-                        <span className="text-muted-foreground">Sélectionner un département</span>
-                      )}
-                      <span className="flex-1 truncate">
-                        {departments.find(d => d.id === task.departmentId)?.name || 'Sélectionner un département'}
-                      </span>
-                      <ChevronDown className="h-4 w-4" />
+                      <div className="flex items-center gap-2 flex-1">
+                        {task.departmentId && departments.find(d => d.id === task.departmentId) ? (
+                          <DepartmentAvatar 
+                            iconName={departments.find(d => d.id === task.departmentId)?.icon} 
+                            color={departments.find(d => d.id === task.departmentId)?.color} 
+                            size="sm" 
+                          />
+                        ) : (
+                          <span className="text-muted-foreground">Sélectionner un département</span>
+                        )}
+                        <span className="truncate">
+                          {departments.find(d => d.id === task.departmentId)?.name || 'Sélectionner un département'}
+                        </span>
+                      </div>
+                      <ChevronDown className="h-4 w-4 transition-transform" />
                     </button>
                   
                   {/* Department Dropdown Content */}
